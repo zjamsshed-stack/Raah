@@ -1,0 +1,46 @@
+{
+  "cli": {
+    "version": ">= 5.0.0",
+    "promptToConfigurePushNotifications": false
+  },
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "ios": {
+        "buildType": "simulator",
+        "simulator": true
+      }
+    },
+    "preview2": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "aab",
+        "image": "latest",
+        "credentialsSource": "local"
+      },
+      "ios": {
+        "buildType": "archive",
+        "image": "latest"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "serviceAccount": "google-play-key.json"
+      },
+      "ios": {
+        "appleId": "your-apple-id@example.com",
+        "appleTeamId": "YOUR_TEAM_ID",
+        "ascAppId": "YOUR_APP_ID"
+      }
+    }
+  }
+}
